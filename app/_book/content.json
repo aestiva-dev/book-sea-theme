@@ -1,0 +1,110 @@
+{
+  "_petunjuk": "Ubah teks dan nama gambar di file ini saja. Jangan mengubah nama bagian seperti site, page1, page2, dan seterusnya.",
+  "site": {
+    "brandInitial": "m",
+    "brandName": "memoire",
+    "subtitle": "a tiny book of us",
+    "edition": "vol. 01"
+  },
+  "page1": {
+    "kicker": "a small collection of",
+    "titleStart": "all the",
+    "titleAccent": "little",
+    "titleLine2": "things I love",
+    "titleLine3": "about",
+    "titleStrong": "you",
+    "button": "buka bukunya",
+    "date": "made with love · 2026"
+  },
+  "page2": {
+    "sealTop": "for",
+    "sealBottom": "you",
+    "message": "Untuk seseorang yang membuat hari biasa terasa seperti halaman paling indah.",
+    "smallNote": "keep this close ♡"
+  },
+  "page3": {
+    "eyebrow": "DEAR, MY FAVORITE PERSON",
+    "greeting": "Hai,",
+    "name": "kamu.",
+    "message": "Kalau rasa sayang bisa dikumpulkan, mungkin bentuknya akan seperti buku kecil ini—sedikit berantakan, hangat, dan penuh hal-hal yang ingin terus kuingat.",
+    "postcardTop": "YOU MAKE LIFE",
+    "postcardMain": "feel softer.",
+    "postcardBottom": "✦ always, always ✦"
+  },
+  "page4": {
+    "image": "/images/fotbarv3.2.png",
+    "imageAlt": "Momen hangat kita bersama",
+    "caption": "my favorite place is next to you",
+    "sideNoteLine1": "one of my",
+    "sideNoteLine2": "favorite days."
+  },
+  "page5": {
+    "eyebrow": "A FEW OF A MILLION REASONS",
+    "titleLine1": "hal-hal kecil",
+    "titleLine2": "yang kusuka—",
+    "reasons": [
+      "Caramu membuatku tertawa di waktu yang paling tidak terduga.",
+      "Suaramu yang entah bagaimana selalu terasa seperti pulang.",
+      "Versi diriku yang muncul saat aku sedang bersamamu."
+    ],
+    "smallNote": "and so much more..."
+  },
+  "page6": {
+    "titleLine1": "Pieces of",
+    "titleLine2": "our story",
+    "photos": [
+      {
+        "image": "/images/ft1.jpg",
+        "alt": "Potret tersenyum",
+        "caption": "us, in little moments ♡"
+      },
+      {
+        "image": "/images/ft2.jpg",
+        "alt": "Potret kenangan",
+        "caption": "us, in little moments ♡"
+      },
+      {
+        "image": "/images/ft3.jpg",
+        "alt": "Potret favorit",
+        "caption": "us, in little moments ♡"
+      }
+    ],
+    "smallNoteLine1": "the kind of moments",
+    "smallNoteLine2": "I'd replay forever"
+  },
+  "page7": {
+    "label": "a note from my heart",
+    "greeting": "Untukmu,",
+    "paragraphs": [
+      "Terima kasih sudah hadir, tumbuh, dan berjalan sejauh ini. Terima kasih untuk setiap obrolan panjang, tawa kecil, dan tenang yang kamu bawa.",
+      "Semoga di halaman-halaman berikutnya, kita masih menjadi dua orang yang saling memilih—lagi dan lagi."
+    ],
+    "signatureIntro": "with all my heart,",
+    "signatureName": "me ♡"
+  },
+  "page8": {
+    "eyebrow": "MY LITTLE WISH",
+    "titleLine1": "may we never",
+    "titleLine2Start": "run out of",
+    "titleAccent": "days",
+    "titleLine3": "to remember.",
+    "noteLine1": "Hari-hari baru, tempat-tempat baru,",
+    "noteLine2": "dan tetap kamu di sisiku."
+  },
+  "page9": {
+    "image": "/images/fotbarv3.1.png",
+    "imageAlt": "Kita, bersama",
+    "eyebrow": "after all these pages,",
+    "titleLine1": "it's still",
+    "titleLine2": "you.",
+    "caption": "today, tomorrow, and every little day after."
+  },
+  "selesai": {
+    "eyebrow": "THE END, FOR NOW",
+    "titleLine1": "to be",
+    "titleLine2": "continued...",
+    "messageLine1": "karena kisah terbaik kita",
+    "messageLine2": "belum selesai ditulis.",
+    "button": "baca lagi"
+  }
+}
