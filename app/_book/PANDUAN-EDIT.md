@@ -39,10 +39,11 @@ Nama file sebaiknya tidak memakai spasi. Gunakan `foto-baru.jpg`, bukan
 - `page3`: sapaan
 - `page4`: foto utama
 - `page5`: daftar alasan
-- `page6`: kolase tiga foto
-- `page7`: surat
-- `page8`: halaman harapan
-- `page9`: foto penutup
+- `page6`: halaman interaktif dengan percikan cinta
+- `page7`: kolase tiga foto
+- `page8`: surat interaktif dan lembar kata mutiara
+- `page9`: halaman harapan
+- `page10`: foto penutup
 - `selesai`: sampul belakang
 
 Folder setiap halaman berada di `app/_book/pages`. File di dalam folder tersebut

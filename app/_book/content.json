@@ -50,6 +50,16 @@
     "smallNote": "and so much more..."
   },
   "page6": {
+    "eyebrow": "A LITTLE INTERACTIVE LOVE",
+    "titleLine1": "tap my",
+    "titleAccent": "heart",
+    "message": "Ada rasa sayang yang terlalu ramai untuk tinggal diam. Coba tekan hati di bawah ini.",
+    "buttonLabel": "Tekan untuk mengeluarkan percikan cinta",
+    "hint": "tap, and watch the love appear",
+    "counterPrefix": "kamu sudah membuat",
+    "counterSuffix": "percikan cinta"
+  },
+  "page7": {
     "titleLine1": "Pieces of",
     "titleLine2": "our story",
     "photos": [
@@ -72,7 +82,7 @@
     "smallNoteLine1": "the kind of moments",
     "smallNoteLine2": "I'd replay forever"
   },
-  "page7": {
+  "page8": {
     "label": "a note from my heart",
     "greeting": "Untukmu,",
     "paragraphs": [
@@ -80,9 +90,19 @@
       "Semoga di halaman-halaman berikutnya, kita masih menjadi dua orang yang saling memilih—lagi dan lagi."
     ],
     "signatureIntro": "with all my heart,",
-    "signatureName": "me ♡"
+    "signatureName": "me ♡",
+    "openHint": "klik untuk membuka",
+    "openLabel": "Buka surat istimewa",
+    "modalEyebrow": "A LETTER I MEANT WITH MY WHOLE HEART",
+    "modalTitle": "Untuk hati yang selalu kupilih,",
+    "deepQuote": "Di antara semua hal yang sementara, aku berharap caraku menyayangimu selalu menemukan alasan untuk tinggal. Bukan karena setiap hari akan mudah, tetapi karena bersamamu aku ingin belajar menjadi rumah—tempat kita boleh rapuh, bertumbuh, lalu saling memilih kembali.",
+    "closingQuote": "Jika suatu hari dunia terasa terlalu bising, pulanglah. Ada aku yang akan selalu menyediakan tenang untukmu.",
+    "photo": "/images/fotbarv3.2.png",
+    "photoAlt": "Foto kenangan kita",
+    "photoCaption": "the place my heart feels at home ♡",
+    "backButton": "kembali ke buku"
   },
-  "page8": {
+  "page9": {
     "eyebrow": "MY LITTLE WISH",
     "titleLine1": "may we never",
     "titleLine2Start": "run out of",
@@ -91,7 +111,7 @@
     "noteLine1": "Hari-hari baru, tempat-tempat baru,",
     "noteLine2": "dan tetap kamu di sisiku."
   },
-  "page9": {
+  "page10": {
     "image": "/images/fotbarv3.1.png",
     "imageAlt": "Kita, bersama",
     "eyebrow": "after all these pages,",

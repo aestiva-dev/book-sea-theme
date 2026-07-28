@@ -31,7 +31,13 @@ const Selesai = forwardRef<HTMLDivElement, SelesaiProps>(function Selesai(
         <button
           type="button"
           className="restart-button"
-          onClick={onRestart}
+          onClick={(event) => {
+            event.stopPropagation();
+            onRestart();
+          }}
+          onPointerDown={(event) => event.stopPropagation()}
+          onMouseDown={(event) => event.stopPropagation()}
+          onTouchStart={(event) => event.stopPropagation()}
         >
           {page.button} <span>↺</span>
         </button>

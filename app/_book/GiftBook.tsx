@@ -12,39 +12,74 @@ import Page6 from "./pages/page6";
 import Page7 from "./pages/page7";
 import Page8 from "./pages/page8";
 import Page9 from "./pages/page9";
+import Page10 from "./pages/page10";
 import Selesai from "./pages/selesai";
 
 type FlipApi = {
   flipNext: (corner?: "top" | "bottom") => void;
   flipPrev: (corner?: "top" | "bottom") => void;
   flip: (page: number, corner?: "top" | "bottom") => void;
+  turnToPage: (page: number) => void;
 };
 
 type BookHandle = {
   pageFlip: () => FlipApi;
 };
 
-const totalPages = 10;
+const totalPages = 11;
 
 export default function GiftBook() {
   const bookRef = useRef<BookHandle | null>(null);
+  const restartTimersRef = useRef<number[]>([]);
   const [currentPage, setCurrentPage] = useState(0);
   const [isTurning, setIsTurning] = useState(false);
+  const [isRestarting, setIsRestarting] = useState(false);
 
   const previous = useCallback(() => {
-    if (currentPage > 0 && !isTurning) {
+    if (currentPage > 0 && !isTurning && !isRestarting) {
       bookRef.current?.pageFlip().flipPrev("bottom");
     }
-  }, [currentPage, isTurning]);
+  }, [currentPage, isRestarting, isTurning]);
 
   const next = useCallback(() => {
-    if (currentPage < totalPages - 1 && !isTurning) {
+    if (currentPage < totalPages - 1 && !isTurning && !isRestarting) {
       bookRef.current?.pageFlip().flipNext("bottom");
     }
-  }, [currentPage, isTurning]);
+  }, [currentPage, isRestarting, isTurning]);
 
   const restart = useCallback(() => {
-    bookRef.current?.pageFlip().flip(0, "top");
+    const pageFlip = bookRef.current?.pageFlip();
+    if (!pageFlip || isRestarting) {
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pageFlip.turnToPage(0);
+      setCurrentPage(0);
+      setIsTurning(false);
+      return;
+    }
+
+    setIsRestarting(true);
+    setIsTurning(true);
+
+    const resetTimer = window.setTimeout(() => {
+      pageFlip.turnToPage(0);
+      setCurrentPage(0);
+    }, 760);
+
+    const finishTimer = window.setTimeout(() => {
+      setIsRestarting(false);
+      setIsTurning(false);
+    }, 1850);
+
+    restartTimersRef.current = [resetTimer, finishTimer];
+  }, [isRestarting]);
+
+  useEffect(() => {
+    return () => {
+      restartTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+    };
   }, []);
 
   useEffect(() => {
@@ -78,7 +113,10 @@ export default function GiftBook() {
         <span className="edition">{content.site.edition}</span>
       </header>
 
-      <section className="book-stage" aria-label="Buku ucapan interaktif">
+      <section
+        className={`book-stage${isRestarting ? " is-restarting" : ""}`}
+        aria-label="Buku ucapan interaktif"
+      >
         <div className="table-star star-one" aria-hidden="true">
           ✦
         </div>
@@ -110,12 +148,16 @@ export default function GiftBook() {
           useMouseEvents
           swipeDistance={25}
           showPageCorners
-          disableFlipByClick={false}
+          disableFlipByClick
           className="flip-book"
           style={{}}
           ref={bookRef}
           onFlip={(event) => setCurrentPage(Number(event.data))}
-          onChangeState={(event) => setIsTurning(event.data === "flipping")}
+          onChangeState={(event) => {
+            if (!isRestarting) {
+              setIsTurning(event.data === "flipping");
+            }
+          }}
           aria-label="Buku kenangan"
         >
           <Page1 onOpen={next} />
@@ -127,15 +169,41 @@ export default function GiftBook() {
           <Page7 />
           <Page8 />
           <Page9 />
+          <Page10 />
           <Selesai onRestart={restart} />
         </HTMLFlipBook>
+
+        {isRestarting && (
+          <div className="restart-fold-transition" aria-hidden="true">
+            <div className="restart-fold-book">
+              <span className="restart-book-back" />
+              <span className="restart-fold-sheet restart-sheet-one">
+                <i>♡</i>
+              </span>
+              <span className="restart-fold-sheet restart-sheet-two">
+                <i>✦</i>
+              </span>
+              <span className="restart-fold-sheet restart-sheet-three">
+                <i>♡</i>
+              </span>
+              <div className="restart-closing-cover">
+                <div>
+                  <span>{content.site.brandInitial}</span>
+                  <strong>{content.site.brandName}</strong>
+                  <small>our story starts again</small>
+                </div>
+              </div>
+              <span className="restart-book-spine" />
+            </div>
+          </div>
+        )}
       </section>
 
       <nav className="book-controls" aria-label="Navigasi halaman">
         <button
           type="button"
           onClick={previous}
-          disabled={currentPage === 0 || isTurning}
+          disabled={currentPage === 0 || isTurning || isRestarting}
           aria-label="Halaman sebelumnya"
         >
           ←
@@ -159,7 +227,9 @@ export default function GiftBook() {
         <button
           type="button"
           onClick={next}
-          disabled={currentPage === totalPages - 1 || isTurning}
+          disabled={
+            currentPage === totalPages - 1 || isTurning || isRestarting
+          }
           aria-label="Halaman berikutnya"
         >
           →

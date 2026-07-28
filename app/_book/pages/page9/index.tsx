@@ -1,33 +1,33 @@
-import Image from "next/image";
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
+import { Sparkles } from "../../components/Decorations";
 
 const Page9 = forwardRef<HTMLDivElement>(function Page9(_, ref) {
   const page = content.page9;
 
   return (
-    <BookPage className="final-photo-page" pageNumber={8} ref={ref}>
-      <div className="final-image">
-        <Image
-          src={page.image}
-          alt={page.imageAlt}
-          fill
-          sizes="(max-width: 700px) 80vw, 390px"
-        />
-      </div>
-      <div className="final-overlay">
-        <span>{page.eyebrow}</span>
+    <BookPage className="night-page" pageNumber={8} ref={ref}>
+      <div className="night-sky">
+        <Sparkles />
+        <div className="moon" aria-hidden="true" />
+        <span className="comet" aria-hidden="true" />
+        <p className="eyebrow">{page.eyebrow}</p>
         <h2>
           {page.titleLine1}
           <br />
-          {page.titleLine2}
+          {page.titleLine2Start} <em>{page.titleAccent}</em>
+          <br />
+          {page.titleLine3}
         </h2>
-        <p>{page.caption}</p>
+        <p className="night-note">
+          {page.noteLine1}
+          <br />
+          {page.noteLine2}
+        </p>
+        <span className="constellation constellation-one">·—✦—·</span>
+        <span className="constellation constellation-two">✧—·</span>
       </div>
-      <span className="final-heart" aria-hidden="true">
-        ♡
-      </span>
     </BookPage>
   );
 });
