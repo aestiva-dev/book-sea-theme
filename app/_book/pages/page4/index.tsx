@@ -16,6 +16,7 @@ const Page4 = forwardRef<HTMLDivElement>(function Page4(_, ref) {
       <PhotoPlaceholder
         className="hero-polaroid"
         alt={page.imageAlt}
+        src={page.image}
         caption={page.caption}
       />
       <OceanSprite name="squid" className="photo-squid" alt="" />

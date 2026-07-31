@@ -12,7 +12,12 @@ const Page10 = forwardRef<HTMLDivElement>(function Page10(_, ref) {
 
   return (
     <BookPage className="final-photo-page" pageNumber={9} ref={ref}>
-      <PhotoPlaceholder className="final-image" alt={page.imageAlt} />
+      <PhotoPlaceholder
+        className="final-image"
+        alt={page.imageAlt}
+        src={page.image}
+      />
+      <div className="final-scrim" aria-hidden="true" />
       <OceanSprite name="turtle" className="final-turtle" alt="" />
       <OceanSprite name="karang7" className="final-coral" alt="" />
       <Bubbles className="final-bubbles" />

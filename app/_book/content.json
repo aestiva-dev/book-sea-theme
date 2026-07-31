@@ -32,7 +32,8 @@
     "postcardBottom": "tidak terburu-buru, tetapi terus bertumbuh"
   },
   "page4": {
-    "imageAlt": "Tempat foto Arsya dan Angel",
+    "imageAlt": "Foto Arsya dan Angel",
+    "image": "/images/photos/fotbarv3.0.png",
     "caption": "satu momen yang ingin kita simpan",
     "sideNoteLine1": "sederhana,",
     "sideNoteLine2": "tetapi berkesan."
@@ -63,16 +64,24 @@
     "titleLine2": "kenangan kita",
     "photos": [
       {
-        "alt": "Tempat foto pertama Arsya dan Angel",
+        "alt": "Foto pertama Arsya dan Angel",
+        "image": "/images/photos/fotbarv3.1.png",
         "caption": "cerita kita · 01"
       },
       {
-        "alt": "Tempat foto kedua Arsya dan Angel",
+        "alt": "Foto kedua Arsya dan Angel",
+        "image": "/images/photos/fotbarv3.2.png",
         "caption": "cerita kita · 02"
       },
       {
-        "alt": "Tempat foto ketiga Arsya dan Angel",
+        "alt": "Foto ketiga Arsya dan Angel",
+        "image": "/images/photos/fotbarv3.3.png",
         "caption": "cerita kita · 03"
+      },
+      {
+        "alt": "Foto keempat Arsya dan Angel",
+        "image": "/images/photos/fotbarv3.4.png",
+        "caption": "cerita kita · 04"
       }
     ],
     "smallNoteLine1": "untuk momen yang mungkin sederhana,",
@@ -93,7 +102,8 @@
     "modalTitle": "Tentang perjalanan kita,",
     "deepQuote": "Hubungan yang baik bukan tentang selalu sepakat atau selalu bahagia. Ia tumbuh ketika dua orang bersedia mendengar, berbicara jujur, dan tetap saling menghormati ketika keadaan tidak sesuai harapan.",
     "closingQuote": "Semoga kita tetap menjadi tempat yang aman bagi satu sama lain—bukan untuk menghindari dunia, tetapi untuk beristirahat sebelum kembali menghadapinya bersama.",
-    "photoAlt": "Tempat foto Arsya dan Angel di dalam surat",
+    "photoAlt": "Foto Arsya dan Angel di dalam surat",
+    "image": "/images/photos/fotbarv3.5.png",
     "photoCaption": "satu kenangan untuk halaman ini",
     "backButton": "kembali ke buku"
   },
@@ -107,7 +117,8 @@
     "noteLine2": "tetapi untuk menjadi lebih baik bersama."
   },
   "page10": {
-    "imageAlt": "Tempat foto utama Arsya dan Angel",
+    "imageAlt": "Foto utama Arsya dan Angel",
+    "image": "/images/photos/fotbarv3.6.png",
     "eyebrow": "SETELAH BANYAK HAL YANG KITA LEWATI,",
     "titleLine1": "senang pernah",
     "titleLine2": "berjalan bersamamu.",

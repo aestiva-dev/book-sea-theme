@@ -51,25 +51,34 @@ export function Sparkles({ className = "" }: { className?: string }) {
 export function PhotoPlaceholder({
   alt,
   caption,
+  src,
   className = "",
 }: {
   alt: string;
   caption?: string;
+  src?: string;
   className?: string;
 }) {
   return (
-    <figure
-      className={`photo-placeholder ${className}`}
-      role="img"
-      aria-label={alt}
-    >
-      <div className="photo-placeholder-empty">
-        <span className="photo-shell" aria-hidden="true">
-          ◡
-        </span>
-        <small>RUANG FOTO</small>
-        <em>akan diisi nanti</em>
-      </div>
+    <figure className={`photo-placeholder ${className}`}>
+      {src ? (
+        <div className="photo-placeholder-photo">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 700px) 45vw, 250px"
+          />
+        </div>
+      ) : (
+        <div className="photo-placeholder-empty" role="img" aria-label={alt}>
+          <span className="photo-shell" aria-hidden="true">
+            ◡
+          </span>
+          <small>RUANG FOTO</small>
+          <em>akan diisi nanti</em>
+        </div>
+      )}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

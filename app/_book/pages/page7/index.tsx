@@ -7,7 +7,7 @@ import {
   PhotoPlaceholder,
 } from "../../components/Decorations";
 
-const photoClasses = ["mini-one", "mini-two", "mini-three"];
+const photoClasses = ["mini-one", "mini-two", "mini-three", "mini-four"];
 
 const Page7 = forwardRef<HTMLDivElement>(function Page7(_, ref) {
   const page = content.page7;
@@ -23,6 +23,7 @@ const Page7 = forwardRef<HTMLDivElement>(function Page7(_, ref) {
         <PhotoPlaceholder
           key={photo.alt}
           alt={photo.alt}
+          src={photo.image}
           caption={photo.caption}
           className={photoClasses[index]}
         />

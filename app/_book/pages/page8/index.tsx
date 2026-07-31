@@ -112,6 +112,7 @@ const Page8 = forwardRef<HTMLDivElement>(function Page8(_, ref) {
                   <PhotoPlaceholder
                     className="letter-modal-image"
                     alt={page.photoAlt}
+                    src={page.image}
                     caption={page.photoCaption}
                   />
                 </div>
