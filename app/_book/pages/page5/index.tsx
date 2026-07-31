@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
+import { Bubbles, OceanSprite } from "../../components/Decorations";
 
 const Page5 = forwardRef<HTMLDivElement>(function Page5(_, ref) {
   const page = content.page5;
@@ -21,11 +22,9 @@ const Page5 = forwardRef<HTMLDivElement>(function Page5(_, ref) {
           </article>
         ))}
       </div>
-      <div className="orbit-object" aria-hidden="true">
-        <i />
-        <b>♥</b>
-        <span />
-      </div>
+      <OceanSprite name="buntal" className="reason-puffer" alt="" />
+      <OceanSprite name="karang2" className="reason-coral" alt="" />
+      <Bubbles className="reason-bubbles" />
       <span className="scribble">{page.smallNote}</span>
     </BookPage>
   );

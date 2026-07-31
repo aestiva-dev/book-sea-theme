@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
-import { Sparkles } from "../../components/Decorations";
+import { Bubbles, OceanSprite, Sparkles } from "../../components/Decorations";
 
 const Page9 = forwardRef<HTMLDivElement>(function Page9(_, ref) {
   const page = content.page9;
@@ -10,8 +10,10 @@ const Page9 = forwardRef<HTMLDivElement>(function Page9(_, ref) {
     <BookPage className="night-page" pageNumber={8} ref={ref}>
       <div className="night-sky">
         <Sparkles />
-        <div className="moon" aria-hidden="true" />
-        <span className="comet" aria-hidden="true" />
+        <div className="surface-moon" aria-hidden="true" />
+        <span className="light-current" aria-hidden="true" />
+        <OceanSprite name="shark 2" className="wish-shark" alt="" />
+        <Bubbles className="wish-bubbles" />
         <p className="eyebrow">{page.eyebrow}</p>
         <h2>
           {page.titleLine1}

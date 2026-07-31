@@ -1,7 +1,11 @@
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
-import { Flower, MiniPhoto } from "../../components/Decorations";
+import {
+  Bubbles,
+  OceanSprite,
+  PhotoPlaceholder,
+} from "../../components/Decorations";
 
 const photoClasses = ["mini-one", "mini-two", "mini-three"];
 
@@ -16,17 +20,15 @@ const Page7 = forwardRef<HTMLDivElement>(function Page7(_, ref) {
         <span>{page.titleLine2}</span>
       </h2>
       {page.photos.map((photo, index) => (
-        <MiniPhoto
-          key={photo.image}
-          src={photo.image}
+        <PhotoPlaceholder
+          key={photo.alt}
           alt={photo.alt}
           caption={photo.caption}
           className={photoClasses[index]}
         />
       ))}
-      <div className="paper-flower" aria-hidden="true">
-        <Flower />
-      </div>
+      <OceanSprite name="kudalaut" className="collage-seahorse" alt="" />
+      <Bubbles className="collage-bubbles" />
       <span className="collage-caption">
         {page.smallNoteLine1}
         <br />

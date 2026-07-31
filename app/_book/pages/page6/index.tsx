@@ -3,14 +3,14 @@
 import { forwardRef, useState, type CSSProperties, type MouseEvent } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
-import { Sparkles } from "../../components/Decorations";
+import { Bubbles, OceanSprite, Sparkles } from "../../components/Decorations";
 
-const particles = Array.from({ length: 22 }, (_, index) => ({
-  angle: (360 / 22) * index,
-  distance: 72 + (index % 5) * 15,
+const particles = Array.from({ length: 24 }, (_, index) => ({
+  angle: (360 / 24) * index,
+  distance: 70 + (index % 5) * 15,
   delay: (index % 4) * 0.035,
   scale: 0.65 + (index % 4) * 0.16,
-  symbol: index % 3 === 0 ? "♡" : "♥",
+  symbol: index % 3 === 0 ? "♡" : "○",
 }));
 
 const Page6 = forwardRef<HTMLDivElement>(function Page6(_, ref) {
@@ -25,6 +25,8 @@ const Page6 = forwardRef<HTMLDivElement>(function Page6(_, ref) {
   return (
     <BookPage className="interactive-love-page" pageNumber={5} ref={ref}>
       <Sparkles className="interactive-sparkles" />
+      <OceanSprite name="nemo" className="interactive-nemo" alt="" />
+      <Bubbles className="interactive-bubbles" />
       <p className="eyebrow">{page.eyebrow}</p>
       <h2>
         {page.titleLine1} <span>{page.titleAccent}</span>
@@ -69,7 +71,7 @@ const Page6 = forwardRef<HTMLDivElement>(function Page6(_, ref) {
           }}
           aria-label={page.buttonLabel}
         >
-          <span>♥</span>
+          <span>●</span>
         </button>
       </div>
 
@@ -77,7 +79,7 @@ const Page6 = forwardRef<HTMLDivElement>(function Page6(_, ref) {
       <p className="love-counter" aria-live="polite">
         {burst > 0
           ? `${page.counterPrefix} ${burst} ${page.counterSuffix}`
-          : "♡"}
+          : "○"}
       </p>
     </BookPage>
   );

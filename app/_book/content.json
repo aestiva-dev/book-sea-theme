@@ -1,130 +1,132 @@
 {
-  "_petunjuk": "Ubah teks dan nama gambar di file ini saja. Jangan mengubah nama bagian seperti site, page1, page2, dan seterusnya.",
+  "_petunjuk": "Seluruh teks Arsya dan Angel tersimpan di sini. Area foto sengaja dikosongkan dan dapat diisi nanti dari komponen PhotoPlaceholder.",
   "site": {
-    "brandInitial": "m",
-    "brandName": "memoire",
-    "subtitle": "a tiny book of us",
-    "edition": "vol. 01"
+    "brandInitial": "A",
+    "brandName": "Arsya & Angel",
+    "subtitle": "catatan kecil perjalanan kita",
+    "edition": "memory book · 01"
   },
   "page1": {
-    "kicker": "a small collection of",
-    "titleStart": "all the",
-    "titleAccent": "little",
-    "titleLine2": "things I love",
-    "titleLine3": "about",
-    "titleStrong": "you",
-    "button": "buka bukunya",
-    "date": "made with love · 2026"
+    "kicker": "kumpulan kecil tentang",
+    "titleStart": "hari-hari",
+    "titleAccent": "yang",
+    "titleLine2": "kita lewati",
+    "titleLine3": "berdua,",
+    "titleStrong": "pelan-pelan",
+    "button": "buka kenangan",
+    "date": "Arsya × Angel · our memory book"
   },
   "page2": {
-    "sealTop": "for",
-    "sealBottom": "you",
-    "message": "Untuk seseorang yang membuat hari biasa terasa seperti halaman paling indah.",
-    "smallNote": "keep this close ♡"
+    "sealTop": "A",
+    "sealBottom": "A",
+    "message": "Untuk Arsya dan Angel—tentang banyak hari biasa yang, saat dijalani bersama, perlahan menjadi kenangan yang berarti.",
+    "smallNote": "a little archive of us"
   },
   "page3": {
-    "eyebrow": "DEAR, MY FAVORITE PERSON",
+    "eyebrow": "SEBUAH CATATAN UNTUK KITA",
     "greeting": "Hai,",
-    "name": "kamu.",
-    "message": "Kalau rasa sayang bisa dikumpulkan, mungkin bentuknya akan seperti buku kecil ini—sedikit berantakan, hangat, dan penuh hal-hal yang ingin terus kuingat.",
-    "postcardTop": "YOU MAKE LIFE",
-    "postcardMain": "feel softer.",
-    "postcardBottom": "✦ always, always ✦"
+    "name": "kita.",
+    "message": "Tidak semua momen kita sempurna, dan mungkin justru itu yang membuatnya nyata. Ada tawa, perbedaan, obrolan panjang, dan banyak hal yang membuat kita lebih saling mengenal.",
+    "postcardTop": "ARSYA + ANGEL",
+    "postcardMain": "growing, side by side.",
+    "postcardBottom": "tidak terburu-buru, tetapi terus bertumbuh"
   },
   "page4": {
-    "image": "/images/fotbarv3.2.png",
-    "imageAlt": "Momen hangat kita bersama",
-    "caption": "my favorite place is next to you",
-    "sideNoteLine1": "one of my",
-    "sideNoteLine2": "favorite days."
+    "imageAlt": "Tempat foto Arsya dan Angel",
+    "caption": "satu momen yang ingin kita simpan",
+    "sideNoteLine1": "sederhana,",
+    "sideNoteLine2": "tetapi berkesan."
   },
   "page5": {
-    "eyebrow": "A FEW OF A MILLION REASONS",
-    "titleLine1": "hal-hal kecil",
-    "titleLine2": "yang kusuka—",
+    "eyebrow": "HAL-HAL YANG AKU HARGAI DARI KITA",
+    "titleLine1": "yang membuat",
+    "titleLine2": "kita berarti—",
     "reasons": [
-      "Caramu membuatku tertawa di waktu yang paling tidak terduga.",
-      "Suaramu yang entah bagaimana selalu terasa seperti pulang.",
-      "Versi diriku yang muncul saat aku sedang bersamamu."
+      "Kita bisa menjadi diri sendiri, tanpa harus selalu terlihat baik-baik saja.",
+      "Kita belajar mendengar, memahami, dan memperbaiki hal-hal yang belum berjalan baik.",
+      "Kita tetap punya ruang untuk bertumbuh, sambil saling menemani dalam prosesnya."
     ],
-    "smallNote": "and so much more..."
+    "smallNote": "hal-hal kecil yang layak dijaga..."
   },
   "page6": {
-    "eyebrow": "A LITTLE INTERACTIVE LOVE",
-    "titleLine1": "tap my",
-    "titleAccent": "heart",
-    "message": "Ada rasa sayang yang terlalu ramai untuk tinggal diam. Coba tekan hati di bawah ini.",
-    "buttonLabel": "Tekan untuk mengeluarkan percikan cinta",
-    "hint": "tap, and watch the love appear",
-    "counterPrefix": "kamu sudah membuat",
-    "counterSuffix": "percikan cinta"
+    "eyebrow": "HARAPAN KECIL UNTUK HARI ESOK",
+    "titleLine1": "simpan satu",
+    "titleAccent": "harapan",
+    "message": "Tidak perlu harapan yang rumit. Cukup semoga kita tetap sehat, saling menghargai, dan punya lebih banyak waktu untuk membuat kenangan baru.",
+    "buttonLabel": "Simpan satu harapan untuk Arsya dan Angel",
+    "hint": "tap the pearl, save a wish",
+    "counterPrefix": "tersimpan",
+    "counterSuffix": "harapan untuk kita"
   },
   "page7": {
-    "titleLine1": "Pieces of",
-    "titleLine2": "our story",
+    "titleLine1": "Beberapa potong",
+    "titleLine2": "kenangan kita",
     "photos": [
       {
-        "image": "/images/ft1.jpg",
-        "alt": "Potret tersenyum",
-        "caption": "us, in little moments ♡"
+        "alt": "Tempat foto pertama Arsya dan Angel",
+        "caption": "cerita kita · 01"
       },
       {
-        "image": "/images/ft2.jpg",
-        "alt": "Potret kenangan",
-        "caption": "us, in little moments ♡"
+        "alt": "Tempat foto kedua Arsya dan Angel",
+        "caption": "cerita kita · 02"
       },
       {
-        "image": "/images/ft3.jpg",
-        "alt": "Potret favorit",
-        "caption": "us, in little moments ♡"
+        "alt": "Tempat foto ketiga Arsya dan Angel",
+        "caption": "cerita kita · 03"
       }
     ],
-    "smallNoteLine1": "the kind of moments",
-    "smallNoteLine2": "I'd replay forever"
+    "smallNoteLine1": "untuk momen yang mungkin sederhana,",
+    "smallNoteLine2": "tetapi selalu menyenangkan untuk diingat"
   },
   "page8": {
-    "label": "a note from my heart",
-    "greeting": "Untukmu,",
+    "label": "sebuah pesan untuk kita",
+    "greeting": "Arsya & Angel,",
     "paragraphs": [
-      "Terima kasih sudah hadir, tumbuh, dan berjalan sejauh ini. Terima kasih untuk setiap obrolan panjang, tawa kecil, dan tenang yang kamu bawa.",
-      "Semoga di halaman-halaman berikutnya, kita masih menjadi dua orang yang saling memilih—lagi dan lagi."
+      "Terima kasih untuk waktu yang sudah kita bagi, dari percakapan sederhana sampai hari-hari yang mengajarkan kita banyak hal.",
+      "Semoga kita tidak hanya pandai mengenang yang baik, tetapi juga cukup dewasa untuk belajar dari hal-hal yang pernah terasa sulit."
     ],
-    "signatureIntro": "with all my heart,",
-    "signatureName": "me ♡",
-    "openHint": "klik untuk membuka",
-    "openLabel": "Buka surat istimewa",
-    "modalEyebrow": "A LETTER I MEANT WITH MY WHOLE HEART",
-    "modalTitle": "Untuk hati yang selalu kupilih,",
-    "deepQuote": "Di antara semua hal yang sementara, aku berharap caraku menyayangimu selalu menemukan alasan untuk tinggal. Bukan karena setiap hari akan mudah, tetapi karena bersamamu aku ingin belajar menjadi rumah—tempat kita boleh rapuh, bertumbuh, lalu saling memilih kembali.",
-    "closingQuote": "Jika suatu hari dunia terasa terlalu bising, pulanglah. Ada aku yang akan selalu menyediakan tenang untukmu.",
-    "photo": "/images/fotbarv3.2.png",
-    "photoAlt": "Foto kenangan kita",
-    "photoCaption": "the place my heart feels at home ♡",
+    "signatureIntro": "untuk perjalanan yang masih panjang,",
+    "signatureName": "Arsya & Angel",
+    "openHint": "baca lebih lanjut",
+    "openLabel": "Buka pesan untuk Arsya dan Angel",
+    "modalEyebrow": "A NOTE WORTH KEEPING",
+    "modalTitle": "Tentang perjalanan kita,",
+    "deepQuote": "Hubungan yang baik bukan tentang selalu sepakat atau selalu bahagia. Ia tumbuh ketika dua orang bersedia mendengar, berbicara jujur, dan tetap saling menghormati ketika keadaan tidak sesuai harapan.",
+    "closingQuote": "Semoga kita tetap menjadi tempat yang aman bagi satu sama lain—bukan untuk menghindari dunia, tetapi untuk beristirahat sebelum kembali menghadapinya bersama.",
+    "photoAlt": "Tempat foto Arsya dan Angel di dalam surat",
+    "photoCaption": "satu kenangan untuk halaman ini",
     "backButton": "kembali ke buku"
   },
   "page9": {
-    "eyebrow": "MY LITTLE WISH",
-    "titleLine1": "may we never",
-    "titleLine2Start": "run out of",
-    "titleAccent": "days",
-    "titleLine3": "to remember.",
-    "noteLine1": "Hari-hari baru, tempat-tempat baru,",
-    "noteLine2": "dan tetap kamu di sisiku."
+    "eyebrow": "UNTUK HARI-HARI BERIKUTNYA",
+    "titleLine1": "semoga kita",
+    "titleLine2Start": "selalu punya",
+    "titleAccent": "waktu",
+    "titleLine3": "untuk bertumbuh.",
+    "noteLine1": "Bukan untuk menjadi sempurna,",
+    "noteLine2": "tetapi untuk menjadi lebih baik bersama."
   },
   "page10": {
-    "image": "/images/fotbarv3.1.png",
-    "imageAlt": "Kita, bersama",
-    "eyebrow": "after all these pages,",
-    "titleLine1": "it's still",
-    "titleLine2": "you.",
-    "caption": "today, tomorrow, and every little day after."
+    "imageAlt": "Tempat foto utama Arsya dan Angel",
+    "eyebrow": "SETELAH BANYAK HAL YANG KITA LEWATI,",
+    "titleLine1": "senang pernah",
+    "titleLine2": "berjalan bersamamu.",
+    "caption": "untuk hari kemarin, hari ini, dan cerita selanjutnya."
+  },
+  "page11": {
+    "eyebrow": "SAMPAI DI HALAMAN TERAKHIR",
+    "titleLine1": "cukup sampai",
+    "titleLine2": "di sini dulu.",
+    "messageLine1": "Kenangannya tidak selesai,",
+    "messageLine2": "hanya bukunya yang kita tutup sementara.",
+    "button": "tutup bukunya"
   },
   "selesai": {
-    "eyebrow": "THE END, FOR NOW",
-    "titleLine1": "to be",
-    "titleLine2": "continued...",
-    "messageLine1": "karena kisah terbaik kita",
-    "messageLine2": "belum selesai ditulis.",
-    "button": "baca lagi"
+    "eyebrow": "ARSYA × ANGEL",
+    "titleLine1": "our memory",
+    "titleLine2": "book.",
+    "messageLine1": "Terima kasih sudah menjadi bagian",
+    "messageLine2": "dari cerita yang layak dikenang.",
+    "button": "baca kembali"
   }
 }

@@ -1,11 +1,9 @@
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
-import { Sparkles } from "../../components/Decorations";
+import { Bubbles, OceanSprite, Sparkles } from "../../components/Decorations";
 
-type SelesaiProps = {
-  onRestart: () => void;
-};
+type SelesaiProps = { onRestart: () => void };
 
 const Selesai = forwardRef<HTMLDivElement, SelesaiProps>(function Selesai(
   { onRestart },
@@ -17,6 +15,9 @@ const Selesai = forwardRef<HTMLDivElement, SelesaiProps>(function Selesai(
     <BookPage className="back-cover" hard ref={ref}>
       <div className="back-cover-inner">
         <Sparkles />
+        <OceanSprite name="lumba" className="end-dolphin" alt="" />
+        <OceanSprite name="karang6" className="end-coral" alt="" />
+        <Bubbles className="end-bubbles" />
         <span className="end-kicker">{page.eyebrow}</span>
         <h2>
           {page.titleLine1}
@@ -39,7 +40,7 @@ const Selesai = forwardRef<HTMLDivElement, SelesaiProps>(function Selesai(
           onMouseDown={(event) => event.stopPropagation()}
           onTouchStart={(event) => event.stopPropagation()}
         >
-          {page.button} <span>↺</span>
+          {page.button} <span>↻</span>
         </button>
       </div>
     </BookPage>

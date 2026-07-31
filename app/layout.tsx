@@ -22,9 +22,9 @@ const script = Sacramento({
 });
 
 export const metadata: Metadata = {
-  title: "A Little Book For You",
+  title: "Arsya & Angel — Our Little Ocean",
   description:
-    "Sebuah buku ucapan interaktif, berisi potongan kecil dari kisah kita.",
+    "Buku cinta interaktif Arsya dan Angel, sebuah kisah kecil di dalam samudra milik mereka.",
 };
 
 export default function RootLayout({

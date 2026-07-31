@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import HTMLFlipBook from "react-pageflip";
 import content from "./content.json";
+import { Bubbles, OceanSprite } from "./components/Decorations";
 import Page1 from "./pages/page1";
 import Page2 from "./pages/page2";
 import Page3 from "./pages/page3";
@@ -13,20 +14,39 @@ import Page7 from "./pages/page7";
 import Page8 from "./pages/page8";
 import Page9 from "./pages/page9";
 import Page10 from "./pages/page10";
+import Page11 from "./pages/page11";
 import Selesai from "./pages/selesai";
 
 type FlipApi = {
   flipNext: (corner?: "top" | "bottom") => void;
   flipPrev: (corner?: "top" | "bottom") => void;
-  flip: (page: number, corner?: "top" | "bottom") => void;
   turnToPage: (page: number) => void;
 };
 
-type BookHandle = {
-  pageFlip: () => FlipApi;
-};
+type BookHandle = { pageFlip: () => FlipApi };
 
-const totalPages = 11;
+const totalPages = 12;
+
+function AquariumBackground() {
+  return (
+    <div className="aquarium" aria-hidden="true">
+      <div className="water-surface"><i /><i /></div>
+      <div className="sun-rays"><i /><i /><i /><i /></div>
+      <Bubbles className="ambient-bubbles bubbles-a" />
+      <Bubbles className="ambient-bubbles bubbles-b" />
+      <Bubbles className="ambient-bubbles bubbles-c" />
+      <OceanSprite name="shark" className="ambient-fish ambient-shark" />
+      <OceanSprite name="lumba" className="ambient-fish ambient-dolphin" />
+      <OceanSprite name="turtle" className="ambient-fish ambient-turtle" />
+      <OceanSprite name="nemo" className="ambient-fish ambient-nemo" />
+      <OceanSprite name="karang1" className="ambient-reef reef-one" />
+      <OceanSprite name="karang3" className="ambient-reef reef-two" />
+      <OceanSprite name="karang7" className="ambient-reef reef-three" />
+      <OceanSprite name="rumputlaut" className="ambient-reef sea-grass" />
+      <div className="sea-floor" />
+    </div>
+  );
+}
 
 export default function GiftBook() {
   const bookRef = useRef<BookHandle | null>(null);
@@ -34,53 +54,66 @@ export default function GiftBook() {
   const [currentPage, setCurrentPage] = useState(0);
   const [isTurning, setIsTurning] = useState(false);
   const [isRestarting, setIsRestarting] = useState(false);
+  const [isCoverCentered, setIsCoverCentered] = useState(true);
+  const [isBackCoverCentered, setIsBackCoverCentered] = useState(false);
 
   const previous = useCallback(() => {
     if (currentPage > 0 && !isTurning && !isRestarting) {
+      if (currentPage === 1) {
+        setIsCoverCentered(true);
+      }
+      if (currentPage === totalPages - 1) {
+        setIsBackCoverCentered(false);
+      }
       bookRef.current?.pageFlip().flipPrev("bottom");
     }
   }, [currentPage, isRestarting, isTurning]);
 
   const next = useCallback(() => {
     if (currentPage < totalPages - 1 && !isTurning && !isRestarting) {
+      if (currentPage === 0) {
+        setIsCoverCentered(false);
+      }
+      if (currentPage === totalPages - 2) {
+        setIsBackCoverCentered(true);
+      }
       bookRef.current?.pageFlip().flipNext("bottom");
     }
   }, [currentPage, isRestarting, isTurning]);
 
   const restart = useCallback(() => {
     const pageFlip = bookRef.current?.pageFlip();
-    if (!pageFlip || isRestarting) {
-      return;
-    }
+    if (!pageFlip || isRestarting) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       pageFlip.turnToPage(0);
       setCurrentPage(0);
+      setIsCoverCentered(true);
+      setIsBackCoverCentered(false);
       setIsTurning(false);
       return;
     }
 
     setIsRestarting(true);
     setIsTurning(true);
-
     const resetTimer = window.setTimeout(() => {
       pageFlip.turnToPage(0);
       setCurrentPage(0);
-    }, 760);
-
+      setIsCoverCentered(true);
+      setIsBackCoverCentered(false);
+    }, 650);
     const finishTimer = window.setTimeout(() => {
       setIsRestarting(false);
       setIsTurning(false);
-    }, 1850);
-
+    }, 1500);
     restartTimersRef.current = [resetTimer, finishTimer];
   }, [isRestarting]);
 
-  useEffect(() => {
-    return () => {
-      restartTimersRef.current.forEach((timer) => window.clearTimeout(timer));
-    };
-  }, []);
+  useEffect(
+    () => () =>
+      restartTimersRef.current.forEach((timer) => window.clearTimeout(timer)),
+    [],
+  );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -93,40 +126,34 @@ export default function GiftBook() {
         previous();
       }
     };
-
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [next, previous]);
 
   return (
     <main className="experience">
-      <div className="ambient ambient-one" aria-hidden="true" />
-      <div className="ambient ambient-two" aria-hidden="true" />
+      <AquariumBackground />
       <div className="grain" aria-hidden="true" />
 
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Kembali ke sampul">
+        <button
+          className="brand"
+          type="button"
+          onClick={() => bookRef.current?.pageFlip().turnToPage(0)}
+          aria-label="Kembali ke sampul"
+        >
           <span>{content.site.brandInitial}</span>
           <span className="brand-script">{content.site.brandName}</span>
-        </a>
+        </button>
         <p>{content.site.subtitle}</p>
         <span className="edition">{content.site.edition}</span>
       </header>
 
       <section
-        className={`book-stage${isRestarting ? " is-restarting" : ""}`}
-        aria-label="Buku ucapan interaktif"
+        className={`book-stage${isCoverCentered ? " is-cover-centered" : ""}${isBackCoverCentered ? " is-back-cover-centered" : ""}${isRestarting ? " is-restarting" : ""}`}
+        aria-label="Buku cinta interaktif Arsya dan Angel"
       >
-        <div className="table-star star-one" aria-hidden="true">
-          ✦
-        </div>
-        <div className="table-star star-two" aria-hidden="true">
-          ✧
-        </div>
-        <div className="table-heart" aria-hidden="true">
-          ♡
-        </div>
-
+        <div className="book-glow" aria-hidden="true" />
         <HTMLFlipBook
           width={430}
           height={590}
@@ -137,11 +164,11 @@ export default function GiftBook() {
           size="stretch"
           startPage={0}
           drawShadow
-          flippingTime={1150}
+          flippingTime={1050}
           usePortrait
           startZIndex={10}
           autoSize
-          maxShadowOpacity={0.42}
+          maxShadowOpacity={0.36}
           showCover
           mobileScrollSupport
           clickEventForward
@@ -152,13 +179,16 @@ export default function GiftBook() {
           className="flip-book"
           style={{}}
           ref={bookRef}
-          onFlip={(event) => setCurrentPage(Number(event.data))}
-          onChangeState={(event) => {
-            if (!isRestarting) {
-              setIsTurning(event.data === "flipping");
-            }
+          onFlip={(event) => {
+            const page = Number(event.data);
+            setCurrentPage(page);
+            setIsCoverCentered(page === 0);
+            setIsBackCoverCentered(page === totalPages - 1);
           }}
-          aria-label="Buku kenangan"
+          onChangeState={(event) => {
+            if (!isRestarting) setIsTurning(event.data === "flipping");
+          }}
+          aria-label="Buku kenangan Arsya dan Angel"
         >
           <Page1 onOpen={next} />
           <Page2 />
@@ -170,31 +200,15 @@ export default function GiftBook() {
           <Page8 />
           <Page9 />
           <Page10 />
+          <Page11 onClose={next} />
           <Selesai onRestart={restart} />
         </HTMLFlipBook>
 
         {isRestarting && (
-          <div className="restart-fold-transition" aria-hidden="true">
-            <div className="restart-fold-book">
-              <span className="restart-book-back" />
-              <span className="restart-fold-sheet restart-sheet-one">
-                <i>♡</i>
-              </span>
-              <span className="restart-fold-sheet restart-sheet-two">
-                <i>✦</i>
-              </span>
-              <span className="restart-fold-sheet restart-sheet-three">
-                <i>♡</i>
-              </span>
-              <div className="restart-closing-cover">
-                <div>
-                  <span>{content.site.brandInitial}</span>
-                  <strong>{content.site.brandName}</strong>
-                  <small>our story starts again</small>
-                </div>
-              </div>
-              <span className="restart-book-spine" />
-            </div>
+          <div className="dive-transition" aria-hidden="true">
+            <div className="dive-ring ring-a" />
+            <div className="dive-ring ring-b" />
+            <div className="dive-heart">A × A</div>
           </div>
         )}
       </section>
@@ -211,32 +225,28 @@ export default function GiftBook() {
         <div className="progress-wrap">
           <span className="progress-label">
             {currentPage === 0
-              ? "sampul"
+              ? "permukaan"
               : currentPage === totalPages - 1
-                ? "selesai"
-                : `halaman ${currentPage}`}
+                ? "sampul belakang"
+                : currentPage === totalPages - 2
+                  ? "penutup"
+                  : `kenangan ${currentPage} / 9`}
           </span>
           <div className="progress-track" aria-hidden="true">
-            <i
-              style={{
-                width: `${(currentPage / (totalPages - 1)) * 100}%`,
-              }}
-            />
+            <i style={{ width: `${(currentPage / (totalPages - 1)) * 100}%` }} />
           </div>
         </div>
         <button
           type="button"
           onClick={next}
-          disabled={
-            currentPage === totalPages - 1 || isTurning || isRestarting
-          }
+          disabled={currentPage === totalPages - 1 || isTurning || isRestarting}
           aria-label="Halaman berikutnya"
         >
           →
         </button>
       </nav>
       <p className="interaction-hint">
-        <span>↔</span> geser atau klik ujung halaman
+        <span>↔</span> geser halaman untuk menyelam lebih dalam
       </p>
     </main>
   );

@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import content from "../../content.json";
 import BookPage from "../../components/BookPage";
-import { RibbonHeart, Sparkles } from "../../components/Decorations";
+import { Bubbles, OceanSprite, Sparkles } from "../../components/Decorations";
 
 const Page3 = forwardRef<HTMLDivElement>(function Page3(_, ref) {
   const page = content.page3;
@@ -19,7 +19,8 @@ const Page3 = forwardRef<HTMLDivElement>(function Page3(_, ref) {
         <strong>{page.postcardMain}</strong>
         <small>{page.postcardBottom}</small>
       </div>
-      <RibbonHeart />
+      <OceanSprite name="lumba" className="hello-dolphin" alt="" />
+      <Bubbles className="hello-bubbles" />
     </BookPage>
   );
 });
